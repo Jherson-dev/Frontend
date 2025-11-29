@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAS Forecasting System - Thesis Simulator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar-overlay"></div>
+
+    <button class="sidebar-toggle">
+        <span></span>
+    </button>
+
+    <aside class="sidebar">
+        <nav>
+            <ul class="sidebar-nav">
+                <li><a href="#about"><i class="fas fa-info-circle"></i> About System</a></li>
+                <li><a href="#methodology"><i class="fas fa-cogs"></i> Methodology</a></li>
+                <li><a href="#features"><i class="fas fa-star"></i> Features</a></li>
+                <li><a href="#demo"><i class="fas fa-play-circle"></i> Live Demo</a></li>
+                <li><a href="#results"><i class="fas fa-chart-bar"></i> Results</a></li>
+                <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+                <li><a href="validate.html" class="btn"
+                        style="margin-top: 20px; text-align: center; background: var(--primary); color: #000;">
+                        <i class="fas fa-rocket"></i> Launch Simulator
+                    </a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">GAS<span>Forecast</span></div>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#methodology">Methodology</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#demo">Demo</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="validate.html" class="btn">Launch Simulator</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Guided-Adaptive Smoothing Forecasting System</h1>
+                <p>An Error-Driven Hybrid SES–HWES Framework for Multi-Path Range Forecasting in Uncertain Time Series
+                </p>
+                <a href="validate.html" class="btn btn-large">
+                    <i class="fas fa-play"></i> Start Forecasting Simulation
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">Thesis Overview</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Academic Research Implementation</h3>
+                    <p>This system represents the practical implementation of a thesis focusing on advanced
+                        time series forecasting methodologies. The research demonstrates the superiority of hybrid
+                        approaches over traditional single-algorithm solutions.</p>
+
+                    <h3>Research Objectives</h3>
+                    <ul>
+                        <p>This study aims to enhance forecasting accuracy by leveraging an adaptive algorithm that
+                            combines Simple Exponential Smoothing (SES) and Holt–Winters Exponential Smoothing (HWES)
+                            through dynamic weighting and multi-path forecasting.</p>
+                        <li>Develop the adaptive algorithm framework that dynamically weights SES or Holt-Winters and
+                            provide a multi-path range forecast.</li>
+                        <li>Evaluate the model on both stationary and non-stationary datasets, benchmarking its
+                            performance against standalone SES and HWES using standard error metrics.
+                            <ul>
+                                <li>Mean Squared Error (MSE)
+                                </li>
+                                <li>Mean Absolute Error (MAE)</li>
+                                <li>Root Mean Squared Error (RMSE)</li>
+                                <li>Mean Absolute Percentage Error (MAPE)</li>
+                            </ul>
+                        </li>
+                        <li>Build a forecasting simulator for real-time applications.</li>
+                    </ul>
+                    <br>
+
+                    <h3>Technical Architecture</h3>
+                    <p>The system is built with a modern three-tier architecture featuring ASP.NET Core WebAPI backend,
+                        responsive frontend interface, and real-time data processing capabilities.</p>
+
+                    <div class="tech-stack">
+                        <span class="tech-item">ASP.NET Core</span>
+                        <span class="tech-item">RESTful API</span>
+                        <span class="tech-item">Chart.js</span>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                        alt="Data Analysis Visualization">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Methodology Section -->
+    <section id="methodology" class="features" style="background: var(--dark-surface);">
+        <div class="container">
+            <h2 class="section-title">Research Methodology</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Literature Review</h3>
+                    <p>Comprehensive analysis of existing forecasting methodologies, identifying gaps and opportunities
+                        for hybrid approaches in time series analysis.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>Algorithm Design</h3>
+                    <p>Development of the GAS framework with error-driven adaptation mechanisms and multi-path
+                        forecasting capabilities.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>Data Collection</h3>
+                    <p>Requires identifying stationary or non-stationary characteristics: stationary data has constant
+                        statistical properties (mean, variance, autocorrelation) over time, while non-stationary data
+                        exhibits trends, seasonality, or changing variance, necessitating specific approaches like
+                        transformations to be useful for analysis and modeling.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Validation Framework</h3>
+                    <p>Rigorous testing protocol using RMSE, MAE, MAPE, MSE metrics with cross-validation techniques.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">System Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Intelligent Algorithm Selection</h3>
+                    <p>Automated selection of optimal forecasting algorithms based on data characteristics and
+                        performance metrics.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-sliders-h"></i>
+                    </div>
+                    <h3>Parameter Optimization</h3>
+                    <p>Grid-Search optimization techniques for smoothing parameters ensuring maximum forecasting
+                        accuracy.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Real-time Processing</h3>
+                    <p>High-performance computing capabilities for instant forecasting results with datasets.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Comprehensive Analytics</h3>
+                    <p>Detailed performance metrics and visualizations for in-depth analysis of forecasting results.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section id="demo" class="demo">
+        <div class="container">
+            <h2 class="section-title">Interactive Simulation</h2>
+            <div class="demo-container">
+                <div class="demo-image">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                        alt="Forecasting Application Interface">
+                </div>
+
+                <div class="demo-steps">
+                    <div class="demo-step">
+                        <div class="demo-step-number">1</div>
+                        <h3>Upload Data</h3>
+                        <p>Import your time series data in CSV format or use built-in sample datasets</p>
+                    </div>
+                    <div class="demo-step">
+                        <div class="demo-step-number">2</div>
+                        <h3>Configure Parameters</h3>
+                        <p>Set Season length and has automated parameter optimization</p>
+                    </div>
+                    <div class="demo-step">
+                        <div class="demo-step-number">3</div>
+                        <h3>Run Analysis</h3>
+                        <p>Execute forecasting algorithms with real-time progress tracking</p>
+                    </div>
+                    <div class="demo-step">
+                        <div class="demo-step-number">4</div>
+                        <h3>View Results</h3>
+                        <p>Analyze comprehensive results with interactive visualizations</p>
+                    </div>
+                </div>
+
+                <a href="validate.html" class="btn btn-large">
+                    <i class="fas fa-play-circle"></i> Launch Interactive Demo
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results" class="about" style="background: var(--dark-surface);">
+        <div class="container">
+            <h2 class="section-title">Research Findings</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Performance Metrics</h3>
+                    <p>The GAS framework demonstrated significant improvements over traditional single-algorithm
+                        approaches across multiple validation datasets.</p>
+                    <h3>Academic Contributions</h3>
+                    <ul>
+                        <li>Novel hybrid framework combining SES and HWES methodologies</li>
+                        <li>Error-driven adaptation mechanism for dynamic parameter adjustment</li>
+                        <li>Comprehensive validation against industry-standard benchmarks</li>
+                        <li>Open-source implementation for academic reproducibility</li>
+                    </ul>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                        alt="Research Results">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Research Contact</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Academic Inquiries</h3>
+                    <p>For research collaborations, academic discussions, or technical details about the GAS framework.
+                    </p>
+                    <p><i class="fas fa-envelope"></i> research@gasforecast.edu</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Department of Computer Science</p>
+                    <p><i class="fas fa-university"></i> University Research Center</p>
+
+                    <div class="contact-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-researchgate"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div class="attribution">
+                    <h3>Research Tools</h3>
+                    <ul>
+                        <li>Data Visualization: <a href="#">Chart.js + D3.js</a></li>
+                        <li>Backend Framework: <a href="#">ASP.NET Core</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 GAS Forecasting System - Academic Research Implementation. All rights reserved.</p>
+            <p>This system is part of a thesis in Computer Science - Forecasting Methodologies</p>
+        </div>
+    </footer>
+
+    <script src="dist/index.js"></script>
+</body>
+
+</html>

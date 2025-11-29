@@ -1,0 +1,11 @@
+{
+  "hosting": {
+    "site": "gas-app-algorithm",
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}

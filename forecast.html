@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forecasting Simulator - Prediction</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #151520;
+            --bg-tertiary: #202030;
+            --text-primary: #f0f0f5;
+            --text-secondary: #a0a0b0;
+            --accent: #7b68ee;
+            --accent-hover: #6a5acd;
+            --accent-gradient: linear-gradient(135deg, #7b68ee, #6a5acd);
+            --border: #3a3a4a;
+            --success: #00d4aa;
+            --warning: #ffcc66;
+            --danger: #ff6b6b;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.5;
+        }
+
+        header {
+            background: var(--bg-secondary);
+            padding: 0.8rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .home-button {
+            background: var(--accent-gradient);
+            color: white;
+            border: none;
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: var(--transition);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .home-button:hover {
+            transform: translateY(-1px);
+        }
+
+        h1 {
+            font-weight: 700;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .controls {
+            background: var(--bg-secondary);
+            padding: 1rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        select,
+        button,
+        input {
+            padding: 0.7rem 0.8rem;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23a0a0b0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.8rem center;
+            background-size: 14px;
+            padding-right: 2.5rem;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+        }
+
+        select:focus,
+        input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .forecast-button {
+            background: var(--accent-gradient);
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 0.8rem 1.2rem;
+            font-weight: 600;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .forecast-button:hover {
+            transform: translateY(-1px);
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem;
+            gap: 1.5rem;
+        }
+
+        .chart-container {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 1rem;
+            height: 400px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .data-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .table-container {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 1rem;
+            max-height: 300px;
+            overflow-y: auto;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border);
+        }
+
+        .table-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .table-container::-webkit-scrollbar-track {
+            background: var(--bg-tertiary);
+            border-radius: 3px;
+        }
+
+        .table-container::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 3px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 0.6rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.85rem;
+        }
+
+        th {
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: sticky;
+            top: 0;
+            background: var(--bg-tertiary);
+        }
+
+        tr:hover {
+            background: rgba(123, 104, 238, 0.05);
+        }
+
+        .info-container {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 1rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border);
+        }
+
+        .info-container h3 {
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .info-content {
+            color: var(--text-secondary);
+            line-height: 1.5;
+            font-size: 0.9rem;
+        }
+
+        .info-content p {
+            margin-bottom: 0.8rem;
+        }
+
+        .loading {
+            display: none;
+            justify-content: center;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(10, 10, 15, 0.9);
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            border-top-color: var(--accent);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .error-message {
+            background: var(--danger);
+            color: white;
+            padding: 0.8rem 1rem;
+            border-radius: 6px;
+            margin: 0.8rem 1.5rem;
+            display: none;
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+            font-size: 0.9rem;
+        }
+
+        .prediction-period {
+            color: var(--success);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .table-container h3 {
+            font-size: 1rem;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 1024px) {
+            .data-container {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 0.7rem 1rem;
+                flex-direction: column;
+                gap: 0.7rem;
+                text-align: center;
+            }
+
+            h1 {
+                font-size: 1.3rem;
+            }
+
+            .controls {
+                grid-template-columns: 1fr;
+                gap: 0.8rem;
+                padding: 0.8rem;
+            }
+
+            .main-content {
+                padding: 1rem;
+                gap: 1rem;
+            }
+
+            .chart-container {
+                height: 300px;
+                padding: 0.8rem;
+            }
+
+            .table-container {
+                max-height: 250px;
+                padding: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .chart-container {
+                height: 250px;
+            }
+
+            th,
+            td {
+                padding: 0.5rem;
+                font-size: 0.8rem;
+            }
+
+            .home-button,
+            .forecast-button {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <button class="home-button">
+            <a href="validate.html" style="color: white; text-decoration: none;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd"
+                        d="M12 8a.5.5 0 0 1-.5.5H5.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5H11.5a.5.5 0 0 1 .5.5z" />
+                </svg>
+                Back to Validation
+            </a>
+        </button>
+        <h1>Forecasting Simulator - Prediction</h1>
+    </header>
+
+    <div class="controls">
+        <div class="control-group">
+            <label for="column-select">Data Column</label>
+            <select id="column-select">
+                <option value="">Select a column</option>
+                <!-- Options will be populated by JavaScript -->
+            </select>
+        </div>
+
+        <div class="control-group">
+            <label for="algorithm-select">Algorithm</label>
+            <select id="algorithm-select">
+                <option value="ses">Simple Exponential Smoothing (SES)</option>
+                <option value="hwes">Holt-Winters Exponential Smoothing (HWES)</option>
+                <option value="gas">Guided-Adaptive Smoothing (GAS)</option>
+            </select>
+        </div>
+
+        <div class="control-group">
+            <label for="log-transform-select">Log Transform</label>
+            <select id="log-transform-select">
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+            </select>
+        </div>
+
+        <div class="control-group" id="season-length-group" style="display: none;">
+            <label for="season-length">Season Length</label>
+            <input type="number" id="season-length" min="0" value="0">
+        </div>
+
+        <div class="control-group">
+            <label for="forecast-horizon">Forecast Horizon</label>
+            <input type="number" id="forecast-horizon" min="1" value="12">
+        </div>
+
+        <div class="control-group">
+            <label for="zoom-button">View Options</label>
+            <button id="zoom-button" class="forecast-button" style="margin-top: 0;">
+                Zoom to Latest 25%
+            </button>
+        </div>
+
+        <div class="control-group">
+            <label for="export-button">Export Results</label>
+            <button id="export-button" class="forecast-button" style="margin-top: 0;">
+                Export to CSV
+            </button>
+        </div>
+
+        <button id="predict-button" class="forecast-button">Generate Prediction</button>
+    </div>
+
+    <div class="error-message" id="error-message"></div>
+
+    <div class="main-content">
+        <div class="chart-container">
+            <canvas id="prediction-chart"></canvas>
+        </div>
+
+        <div class="data-container">
+            <!-- Prediction Values Table (comes first) -->
+            <div class="table-container">
+                <h3 style="margin-bottom: 0.8rem; color: var(--success);">Prediction Values</h3>
+                <table id="prediction-values-table">
+                    <thead>
+                        <tr>
+                            <th>Future Period</th>
+                            <th>Predicted Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Prediction table content will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Actual Values Table -->
+            <div class="table-container">
+                <h3 style="margin-bottom: 0.8rem; color: var(--accent);">Historical Data</h3>
+                <table id="actual-values-table">
+                    <thead>
+                        <tr>
+                            <th>Period</th>
+                            <th>Actual Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Actual values table content will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="info-container">
+                <h3>About This Prediction</h3>
+                <div class="info-content">
+                    <p>This page extends your validated forecasting model to predict future values beyond your
+                        historical data.</p>
+                    <p><strong>Why validation is essential:</strong> The validation process helps identify the best
+                        algorithm and parameters for your specific dataset. Applying the wrong algorithm can lead to
+                        inaccurate predictions.</p>
+                    <p><strong>How to use:</strong> After validating different algorithms on the previous page, select
+                        the best-performing one here to generate future predictions.</p>
+                    <p class="prediction-period" id="prediction-period-info">Prediction horizon: 12 periods ahead</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <script type="module" src="/dist/firebase.js"></script>
+    <script>
+        // DOM Elements
+        const columnSelect = document.getElementById('column-select');
+        const algorithmSelect = document.getElementById('algorithm-select');
+        const predictButton = document.getElementById('predict-button');
+        const predictionChart = document.getElementById('prediction-chart');
+        const loadingElement = document.getElementById('loading');
+        const errorMessage = document.getElementById('error-message');
+        const logTransformSelect = document.getElementById('log-transform-select');
+        const seasonLengthGroup = document.getElementById('season-length-group');
+        const seasonLengthInput = document.getElementById('season-length');
+        const forecastHorizonInput = document.getElementById('forecast-horizon');
+        const predictionPeriodInfo = document.getElementById('prediction-period-info');
+        const zoomButton = document.getElementById('zoom-button');
+        const predictionValuesTable = document.getElementById('prediction-values-table');
+        const actualValuesTable = document.getElementById('actual-values-table');
+        const exportButton = document.getElementById('export-button');
+
+        // Chart.js instance
+        let chart = null;
+
+        // Global variables
+        let columnData = [];
+        let currentAlgoType = null;
+
+        // API URLs with fallback
+        const BASE_URL = (() => {
+            const hostname = window.location.hostname;
+            console.log('Current hostname:', hostname);
+
+            // Local development
+            if (hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '') {
+                console.log('Using localhost API URL');
+                return 'http://localhost:5297';
+            }
+            // Production
+            else {
+                console.log('Using production API URL');
+                return 'https://guided-adaptive-smoothing.onrender.com';
+            }
+        })();
+
+        console.log('BASE_URL set to:', BASE_URL);
+
+        const ACTUAL_VALUES_API = `${BASE_URL}/api/Read/ActualValuesDescriptions`;
+        const PREDICTION_API = `${BASE_URL}/api/algorithm/prediction`;
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', init);
+
+        function init() {
+            fetchColumnNames();
+            setupEventListeners();
+            updatePredictionPeriodInfo();
+        }
+
+        function setupEventListeners() {
+            predictButton.addEventListener('click', generatePrediction);
+            algorithmSelect.addEventListener('change', handleAlgorithmChange);
+            forecastHorizonInput.addEventListener('change', updatePredictionPeriodInfo);
+            zoomButton.addEventListener('click', zoomToLatest);
+            exportButton.addEventListener('click', exportToCSV);
+        }
+
+        function updatePredictionPeriodInfo() {
+            const horizon = forecastHorizonInput.value;
+            predictionPeriodInfo.textContent = `Prediction horizon: ${horizon} periods ahead`;
+        }
+
+        function handleAlgorithmChange() {
+            const algoType = algorithmSelect.value;
+
+            // Show season length only for HWES and GAS algorithms
+            if (algoType === 'hwes' || algoType === 'gas') {
+                seasonLengthGroup.style.display = 'flex';
+            } else {
+                seasonLengthGroup.style.display = 'none';
+                seasonLengthInput.value = '0';
+            }
+        }
+
+        function zoomToLatest() {
+            if (!chart) return;
+
+            const actualValues = columnData.find(col => col.columnName === columnSelect.value)?.actualValues || [];
+            const forecastHorizon = parseInt(forecastHorizonInput.value) || 12;
+            const totalDataPoints = actualValues.length + forecastHorizon;
+            const zoomStartIndex = Math.floor(actualValues.length * 0.75);
+
+            chart.options.scales.x.min = zoomStartIndex;
+            chart.options.scales.x.max = totalDataPoints - 1;
+            chart.update();
+
+            // Change button text to allow resetting
+            zoomButton.textContent = "Reset Zoom";
+            zoomButton.removeEventListener('click', zoomToLatest);
+            zoomButton.addEventListener('click', resetZoom);
+        }
+
+        function resetZoom() {
+            if (!chart) return;
+
+            chart.options.scales.x.min = undefined;
+            chart.options.scales.x.max = undefined;
+            chart.update();
+
+            // Change button text back
+            zoomButton.textContent = "Zoom to Latest 25%";
+            zoomButton.removeEventListener('click', resetZoom);
+            zoomButton.addEventListener('click', zoomToLatest);
+        }
+
+        async function fetchColumnNames() {
+            try {
+                showLoading();
+                const response = await fetch(ACTUAL_VALUES_API);
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+                columnData = data;
+                populateColumnSelect(data);
+            } catch (error) {
+                showError(`Failed to fetch column names: ${error.message}`);
+            } finally {
+                hideLoading();
+            }
+        }
+
+        function populateColumnSelect(columns) {
+            // Clear existing options except the first one
+            while (columnSelect.options.length > 1) {
+                columnSelect.remove(1);
+            }
+
+            // Add new options
+            columns.forEach(column => {
+                const option = document.createElement('option');
+                option.value = column.columnName;
+                option.textContent = column.columnName;
+                columnSelect.appendChild(option);
+            });
+        }
+
+        async function generatePrediction() {
+            const columnName = columnSelect.value;
+            const algoType = algorithmSelect.value;
+            const forecastHorizon = parseInt(forecastHorizonInput.value) || 12;
+            const logTransform = logTransformSelect.value;
+
+            if (!columnName) {
+                showError('Please select a data column first');
+                return;
+            }
+
+            if (forecastHorizon < 1) {
+                showError('Forecast horizon must be at least 1 period');
+                return;
+            }
+
+            try {
+                showLoading();
+                hideError();
+
+                // Find the selected column data
+                const selectedColumn = columnData.find(col => col.columnName === columnName);
+                if (!selectedColumn) {
+                    throw new Error('Selected column not found in dataset');
+                }
+
+                // Check if actualValues exists and is not empty
+                if (!selectedColumn.actualValues || selectedColumn.actualValues.length === 0) {
+                    throw new Error('Selected column has no data to forecast');
+                }
+
+                // Create base request body
+                const requestBody = {
+                    input: selectedColumn.actualValues,
+                    algoType: algoType,
+                    columnName: columnName,
+                    logTransform: logTransform
+                };
+
+                if (algoType === 'ses') {
+                    seasonLengthInput.value = 1;
+                    requestBody.seasonLength = parseInt(seasonLengthInput.value);
+                }
+
+                if ((algoType === 'hwes' || algoType === 'gas') && parseInt(seasonLengthInput.value) > 0) {
+                    requestBody.seasonLength = parseInt(seasonLengthInput.value);
+                }
+
+                const response = await fetch(`${PREDICTION_API}?forecastHorizon=${forecastHorizon}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'accept': '*/*'
+                    },
+                    body: JSON.stringify(requestBody)
+                });
+
+                // Check if response is OK
+                if (!response.ok) {
+                    let errorMessage = `HTTP error! status: ${response.status}`;
+
+                    // Try to get more detailed error message
+                    try {
+                        const errorText = await response.text();
+                        if (errorText) {
+                            errorMessage += ` - ${errorText}`;
+                        }
+                    } catch (e) {
+                        console.error('Could not parse error response:', e);
+                    }
+
+                    throw new Error(errorMessage);
+                }
+
+                // Parse successful response
+                const data = await response.json();
+
+                // Store the actual values from the column selection
+                data.actualValues = selectedColumn.actualValues;
+
+                // Store the algorithm type
+                currentAlgoType = algoType;
+
+                updateChart(data, forecastHorizon);
+                updateTable(data, forecastHorizon);
+            } catch (error) {
+                showError(`Failed to generate prediction: ${error.message}`);
+                console.error('Prediction error:', error);
+            } finally {
+                hideLoading();
+            }
+        }
+
+        function updateChart(data, forecastHorizon) {
+            const ctx = predictionChart.getContext('2d');
+
+            // Destroy previous chart if it exists
+            if (chart) {
+                chart.destroy();
+            }
+
+            // Prepare datasets
+            const actualValues = data.actualValues || [];
+            const forecastValues = data.predictionValues || [];
+
+            // Create labels
+            const actualLabels = Array.from({ length: actualValues.length }, (_, i) => `Period ${i + 1}`);
+            const forecastLabels = Array.from({ length: forecastHorizon }, (_, i) => `Future ${i + 1}`);
+            const labels = [...actualLabels, ...forecastLabels];
+
+            // Create datasets
+            const datasets = [
+                {
+                    label: 'Historical Data',
+                    data: [...actualValues, ...Array(forecastHorizon).fill(null)],
+                    borderColor: '#6c5ce7',
+                    backgroundColor: 'rgba(108, 92, 231, 0.1)',
+                    tension: 0.4,
+                    fill: false,
+                    pointBackgroundColor: '#6c5ce7',
+                    pointBorderColor: '#6c5ce7'
+                },
+                {
+                    label: 'Prediction',
+                    data: [...Array(actualValues.length).fill(null), ...forecastValues],
+                    borderColor: '#00b894',
+                    backgroundColor: 'rgba(0, 184, 148, 0.1)',
+                    tension: 0.4,
+                    fill: false,
+                    borderDash: [5, 5],
+                    pointBackgroundColor: '#00b894',
+                    pointBorderColor: '#00b894'
+                }
+            ];
+
+            // For GAS algorithm, add additional forecast lines if available
+            if (currentAlgoType === 'gas' && data.predictionValues2 && data.preditionValuesAverage) {
+                datasets.push({
+                    label: 'Prediction 2',
+                    data: [...Array(actualValues.length).fill(null), ...data.predictionValues2],
+                    borderColor: '#fd79a8',
+                    backgroundColor: 'rgba(253, 121, 168, 0.1)',
+                    tension: 0.4,
+                    fill: false,
+                    borderDash: [5, 5],
+                    pointBackgroundColor: '#fd79a8',
+                    pointBorderColor: '#fd79a8'
+                });
+
+                datasets.push({
+                    label: 'Prediction Average',
+                    data: [...Array(actualValues.length).fill(null), ...data.preditionValuesAverage],
+                    borderColor: '#fdcb6e',
+                    backgroundColor: 'rgba(253, 203, 110, 0.1)',
+                    tension: 0.4,
+                    fill: false,
+                    pointBackgroundColor: '#fdcb6e',
+                    pointBorderColor: '#fdcb6e'
+                });
+            }
+
+            // Create new chart
+            chart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: datasets
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: `Historical Data and ${forecastHorizon}-Period Forecast`,
+                            color: '#e1e1e1',
+                            font: {
+                                size: 14
+                            }
+                        },
+                        legend: {
+                            labels: {
+                                color: '#e1e1e1',
+                                font: {
+                                    size: 12
+                                }
+                            }
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#a0a0a0',
+                                maxRotation: 0,
+                                callback: function (value, index, values) {
+                                    // Add visual separator between historical and future periods
+                                    if (index === actualValues.length - 1) {
+                                        return `Period ${index + 1} →`;
+                                    }
+                                    return this.getLabelForValue(index);
+                                }
+                            }
+                        },
+                        y: {
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#a0a0a0'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateTable(data, forecastHorizon) {
+            // Update prediction values table
+            const predictionTbody = predictionValuesTable.querySelector('tbody');
+            predictionTbody.innerHTML = '';
+
+            // Update actual values table
+            const actualTbody = actualValuesTable.querySelector('tbody');
+            actualTbody.innerHTML = '';
+
+            const actualValues = data.actualValues || [];
+            const forecastValues = data.predictionValues || [];
+
+            // For GAS algorithm, get additional forecast values if available
+            const forecastValues2 = (currentAlgoType === 'gas' && data.predictionValues2) || [];
+            const forecastValuesAvg = (currentAlgoType === 'gas' && data.preditionValuesAverage) || [];
+
+            // Add historical data to actual values table
+            for (let i = 0; i < actualValues.length; i++) {
+                const row = document.createElement('tr');
+
+                // Period column
+                const periodCell = document.createElement('td');
+                periodCell.textContent = `Period ${i + 1}`;
+                row.appendChild(periodCell);
+
+                // Value column
+                const valueCell = document.createElement('td');
+                valueCell.textContent = actualValues[i] !== undefined ? actualValues[i].toFixed(4) : 'N/A';
+                row.appendChild(valueCell);
+
+                actualTbody.appendChild(row);
+            }
+
+            // Add prediction values to prediction table
+            if (currentAlgoType === 'gas') {
+                // For GAS algorithm, show all three prediction sets
+                for (let i = 0; i < forecastHorizon; i++) {
+                    const row = document.createElement('tr');
+
+                    // Period column
+                    const periodCell = document.createElement('td');
+                    periodCell.textContent = `Future ${i + 1}`;
+                    row.appendChild(periodCell);
+
+                    // Value column - show average if available
+                    const valueCell = document.createElement('td');
+                    if (forecastValuesAvg.length > i) {
+                        valueCell.textContent = forecastValuesAvg[i] !== undefined ? forecastValuesAvg[i].toFixed(4) : 'N/A';
+                    } else {
+                        valueCell.textContent = forecastValues[i] !== undefined ? forecastValues[i].toFixed(4) : 'N/A';
+                    }
+                    row.appendChild(valueCell);
+
+                    predictionTbody.appendChild(row);
+                }
+            } else {
+                // For SES and HWES algorithms, show only one prediction set
+                for (let i = 0; i < forecastHorizon; i++) {
+                    const row = document.createElement('tr');
+
+                    // Period column
+                    const periodCell = document.createElement('td');
+                    periodCell.textContent = `Future ${i + 1}`;
+                    row.appendChild(periodCell);
+
+                    // Value column
+                    const valueCell = document.createElement('td');
+                    valueCell.textContent = forecastValues[i] !== undefined ? forecastValues[i].toFixed(4) : 'N/A';
+                    row.appendChild(valueCell);
+
+                    predictionTbody.appendChild(row);
+                }
+            }
+        }
+
+        function exportToCSV() {
+            const columnName = columnSelect.value;
+            const algoType = algorithmSelect.value;
+            const forecastHorizon = parseInt(forecastHorizonInput.value) || 12;
+
+            if (!columnName) {
+                showError('Please generate a prediction first before exporting');
+                return;
+            }
+
+            // Find the selected column data
+            const selectedColumn = columnData.find(col => col.columnName === columnName);
+            if (!selectedColumn || !selectedColumn.actualValues) {
+                showError('No data available for export');
+                return;
+            }
+
+            const actualValues = selectedColumn.actualValues || [];
+
+            // Get prediction data from the chart if available
+            if (!chart || !chart.data || !chart.data.datasets) {
+                showError('No prediction data available for export');
+                return;
+            }
+
+            try {
+                // Prepare CSV content
+                let csvContent = 'Forecasting Results\n\n';
+
+                // Add metadata
+                csvContent += 'Metadata,\n';
+                csvContent += `Column Name,${columnName}\n`;
+                csvContent += `Algorithm,${algorithmSelect.options[algorithmSelect.selectedIndex].text}\n`;
+                csvContent += `Forecast Horizon,${forecastHorizon}\n`;
+                csvContent += `Log Transform,${logTransformSelect.value}\n`;
+                if (algoType === 'hwes' || algoType === 'gas') {
+                    csvContent += `Season Length,${seasonLengthInput.value}\n`;
+                }
+                csvContent += `Generated,${new Date().toLocaleString()}\n`;
+                csvContent += '\n';
+
+                // Historical Data Section
+                csvContent += 'Historical Data,\n';
+                csvContent += 'Period,Actual Value\n';
+                actualValues.forEach((value, index) => {
+                    csvContent += `Period ${index + 1},${value !== undefined ? value.toFixed(6) : 'N/A'}\n`;
+                });
+                csvContent += '\n';
+
+                // Prediction Data Section
+                csvContent += 'Prediction Data,\n';
+
+                if (algoType === 'gas' && chart.data.datasets.length >= 4) {
+                    // For GAS algorithm - include all prediction lines
+                    csvContent += 'Future Period,Prediction 1,Prediction 2,Prediction Average\n';
+                    const pred1Data = chart.data.datasets[1].data.slice(actualValues.length);
+                    const pred2Data = chart.data.datasets[2].data.slice(actualValues.length);
+                    const predAvgData = chart.data.datasets[3].data.slice(actualValues.length);
+
+                    for (let i = 0; i < forecastHorizon; i++) {
+                        const pred1 = pred1Data[i] !== null && pred1Data[i] !== undefined ? pred1Data[i].toFixed(6) : 'N/A';
+                        const pred2 = pred2Data[i] !== null && pred2Data[i] !== undefined ? pred2Data[i].toFixed(6) : 'N/A';
+                        const predAvg = predAvgData[i] !== null && predAvgData[i] !== undefined ? predAvgData[i].toFixed(6) : 'N/A';
+                        csvContent += `Future ${i + 1},${pred1},${pred2},${predAvg}\n`;
+                    }
+                } else {
+                    // For SES and HWES algorithms - single prediction line
+                    csvContent += 'Future Period,Predicted Value\n';
+                    const predData = chart.data.datasets[1].data.slice(actualValues.length);
+
+                    for (let i = 0; i < forecastHorizon; i++) {
+                        const value = predData[i] !== null && predData[i] !== undefined ? predData[i].toFixed(6) : 'N/A';
+                        csvContent += `Future ${i + 1},${value}\n`;
+                    }
+                }
+
+                // Create and trigger download
+                const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                const link = document.createElement('a');
+                const url = URL.createObjectURL(blob);
+
+                link.setAttribute('href', url);
+                link.setAttribute('download', `forecast_${columnName}_${algoType}_${new Date().getTime()}.csv`);
+                link.style.visibility = 'hidden';
+
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+
+            } catch (error) {
+                showError(`Failed to export CSV: ${error.message}`);
+                console.error('Export error:', error);
+            }
+        }
+        function showLoading() {
+            loadingElement.style.display = 'flex';
+        }
+
+        function hideLoading() {
+            loadingElement.style.display = 'none';
+        }
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+        }
+
+        function hideError() {
+            errorMessage.style.display = 'none';
+        }
+
+        // Initialize algorithm change handler
+        handleAlgorithmChange();
+
+    </script>
+</body>
+
+</html>
